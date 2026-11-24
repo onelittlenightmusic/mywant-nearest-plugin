@@ -19,6 +19,9 @@ wantType:
     category: place
     pattern: independent
     labels:
+      # What the robot reads a request against, when it asks Laya which want
+      # it is: the type in a few words of its own (laya-option).
+      laya-option: "一番近い駅や店を探す"
       aliases: "nearest,近く,最寄り"
       # A place you name is where the search starts from.
       seed-param: origin
@@ -210,3 +213,17 @@ wantType:
             origin: "35.6812,139.7671"
             target: convenience_store
             radius_m: 1000
+
+  # How a want of this type is asked for, in words, and what it is made with
+  # (want-spec asks): what reads requests (the robot, Laya) learns from these
+  # and is tested on them. A parameter left out is one the request does not say.
+  asks:
+    - say: "自宅の最寄り駅"
+      variants: ["自宅から一番近い駅は", "自宅の近くの駅を探して", "自宅の最寄りの駅"]
+      params: {"origin": "自宅"}
+    - say: "会社から一番近いコンビニ"
+      variants: ["会社の近くのコンビニ", "会社の最寄りのコンビニを探して", "会社のそばにあるコンビニ"]
+      params: {"origin": "会社", "target": "convenience_store"}
+    - say: "自宅の近くのカフェ"
+      variants: ["自宅から一番近いカフェ", "自宅の最寄りのカフェを探して", "自宅のそばのカフェ"]
+      params: {"origin": "自宅", "target": "cafe"}
