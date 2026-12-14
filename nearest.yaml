@@ -30,6 +30,11 @@ wantType:
       category-icon: LocateFixed
       category-bg-light: "linear-gradient(160deg, #bbf7d0 0%, #e0f2fe 100%)"
       category-bg-dark: "linear-gradient(160deg, #14532d 0%, #0c4a6e 100%)"
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I find the nearest place of the kind you pick
 
   finalResultField: summary
 
